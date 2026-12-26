@@ -48,3 +48,8 @@ signing.properties
 *.apk
 *.idsig
 *.aab
+
+# GitHub Pages
+web/demo-dist/
+!docs/screenshots/*.png
+!docs/screenshots/*.jpg
