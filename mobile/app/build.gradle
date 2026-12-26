@@ -1,13 +1,30 @@
 android {
  namespace 'cn.journal.jiechu'
- defaultConfig {applicationId (project.hasProperty('upcheck')?'cn.journal.jiechu.upcheck':'cn.journal.jiechu');versionCode 10;versionName '1.2.0'}
+ defaultConfig {
+  applicationId (project.hasProperty('upcheck') ? 'cn.journal.jiechu.publicapp.upcheck' : 'cn.journal.jiechu.publicapp')
+  versionCode 10
+  versionName '1.2.0'
+  manifestPlaceholders = [ledgerLabel: '放贷管家']
+ }
+ buildTypes {
+  debug {
+   applicationIdSuffix '.debug'
+   manifestPlaceholders = [ledgerLabel: '放贷管家 · 调试']
+  }
+ }
  sourceSets.main.res.srcDir '../../res'
  lint {checkReleaseBuilds false}
 }
 dependencies {implementation project(':cap')}
 
-tasks.register('syncWeb',Sync){
+tasks.register('syncWeb', Sync) {
  from '../../web/dist'
  into 'src/main/assets/public'
+ doFirst {
+  def index = file('../../web/dist/index.html')
+  if (!index.isFile() || index.getText('UTF-8').contains('ledger-demo')) {
+   throw new GradleException('请先在 web 目录运行 npm run build，手机安装包只使用正式账本。')
+  }
+ }
 }
 preBuild.dependsOn syncWeb
