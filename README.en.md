@@ -1,14 +1,31 @@
-# Lending Ledger
+<p align="center"><img src="docs/logo.svg" alt="" width="68"></p>
 
-A personal ledger for loans you make. Review agreed terms, actual payments and funding sources in one place. Available on Android and as a local web app. No account required. The app interface is in Simplified Chinese.
+<h1 align="center">Lending Ledger</h1>
 
-**[Try the demo](https://iamh90.github.io/lending-ledger/)** · **[Download Android v1.2.0](https://github.com/iamh90/lending-ledger/releases/download/v1.2.0/lending-ledger-v1.2.0.apk)** · [Release notes and checksum](https://github.com/iamh90/lending-ledger/releases/tag/v1.2.0) · [简体中文](README.md)
+<p align="center">Track the loans you make. See the original amount, payments received and balance at a glance.</p>
 
-The demo and screenshots use 14 fictional loans. Try recording a payment for 云朵 or checking the three scheduled payments for 松果. Refreshing the page resets the demo. Backup imports and exports are disabled. Do not enter real information. The Android app and local web build start with an empty ledger.
+<p align="center">
+  <a href="https://github.com/iamh90/lending-ledger/releases/latest"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/iamh90/lending-ledger?color=2563a4"></a>
+  <a href="#build-for-android"><img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-197548"></a>
+  <a href="https://github.com/iamh90/lending-ledger/actions/workflows/pages.yml"><img alt="GitHub Actions" src="https://img.shields.io/github/actions/workflow/status/iamh90/lending-ledger/pages.yml?branch=main&amp;label=tests"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-555c82"></a>
+</p>
 
-| Loan list | Funding and receipts | Monthly schedule |
-| :---: | :---: | :---: |
-| ![Loan list](docs/screenshots/ledger.png) | ![Funding and receipts](docs/screenshots/loan.png) | ![Monthly schedule](docs/screenshots/schedule.png) |
+<p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
+
+<p align="center"><strong><a href="https://iamh90.github.io/lending-ledger/">Live&nbsp;demo</a></strong> · <a href="https://github.com/iamh90/lending-ledger/releases/download/v1.2.0/lending-ledger-v1.2.0.apk">Android&nbsp;APK</a> · <a href="#quick-start">Quick&nbsp;start</a> · <a href="https://github.com/iamh90/lending-ledger/issues">Issues</a></p>
+
+<p align="center">Fictional data only. Refresh to reset. Please do not enter personal information.</p>
+
+![Loan list, payment entry and monthly schedule. A payment of ¥1,000 reduces the balance for 云朵 from ¥16,100 to ¥15,100.](docs/demo.webp)
+
+<p align="center">Screenshots · <a href="docs/screenshots/ledger.png">Loans</a> · <a href="docs/screenshots/loan.png">Funding and receipts</a> · <a href="docs/screenshots/schedule.png">Schedule</a></p>
+
+## Quick start
+
+**Try a payment.** The demo contains 14 fictional loans. Open **云朵**, select **登记回款** (Record payment), enter 1,000 as principal and save. The balance drops from ¥16,100 to ¥15,100. Open **松果** to see a three-payment schedule. Backup imports and exports are disabled in the demo.
+
+**Keep your own records.** Android and the local web app start with an empty ledger. No account is required. The interface is in Simplified Chinese. See the [v1.2.0 release notes and checksum](https://github.com/iamh90/lending-ledger/releases/tag/v1.2.0) before installing.
 
 ## Record a loan
 
