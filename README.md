@@ -1,14 +1,31 @@
-# 放贷管家
+<p align="center"><img src="docs/logo.svg" alt="" width="68"></p>
 
-个人出借账本。把一笔钱的约定、实际回款和资金来源放在一起看。支持安卓和本地网页，无需注册。
+<h1 align="center">放贷管家</h1>
 
-**[在线体验](https://iamh90.github.io/lending-ledger/)**　·　**[下载安卓版 v1.2.0](https://github.com/iamh90/lending-ledger/releases/download/v1.2.0/lending-ledger-v1.2.0.apk)**　·　[发行说明与校验码](https://github.com/iamh90/lending-ledger/releases/tag/v1.2.0)　·　[English](README.en.md)
+<p align="center">个人出借账本。每笔出借的本金、回款、余额和资金来源，一页看清。</p>
 
-体验站和下方截图使用 14 笔虚构记录。可试着给「云朵」登记一笔回款，或查看「松果」的三期还款计划。体验站刷新后重置，不能导入或导出账本，请勿填写真实信息。安卓和本地网页版首次打开时是空账本。
+<p align="center">
+  <a href="https://github.com/iamh90/lending-ledger/releases/latest"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/iamh90/lending-ledger?color=2563a4"></a>
+  <a href="#构建安卓应用"><img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-197548"></a>
+  <a href="https://github.com/iamh90/lending-ledger/actions/workflows/pages.yml"><img alt="GitHub Actions" src="https://img.shields.io/github/actions/workflow/status/iamh90/lending-ledger/pages.yml?branch=main&amp;label=tests"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-555c82"></a>
+</p>
 
-| 出借明细 | 资金来源与回款 | 按月还款计划 |
-| :---: | :---: | :---: |
-| ![出借明细](docs/screenshots/ledger.png) | ![资金来源与回款](docs/screenshots/loan.png) | ![按月还款计划](docs/screenshots/schedule.png) |
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
+
+<p align="center"><strong><a href="https://iamh90.github.io/lending-ledger/">在线体验</a></strong> · <a href="https://github.com/iamh90/lending-ledger/releases/download/v1.2.0/lending-ledger-v1.2.0.apk">下载安卓版</a> · <a href="#快速开始">快速开始</a> · <a href="https://github.com/iamh90/lending-ledger/issues">反馈问题</a></p>
+
+<p align="center">体验账本刷新后重置，请勿填真实信息。</p>
+
+![出借明细、登记回款和按月还款计划。云朵归还 1,000 元本金后，应收余额从 16,100 元降至 15,100 元。](docs/demo.webp)
+
+<p align="center">静态截图 · <a href="docs/screenshots/ledger.png">出借明细</a> · <a href="docs/screenshots/loan.png">资金来源与回款</a> · <a href="docs/screenshots/schedule.png">还款计划</a></p>
+
+## 快速开始
+
+**在线试用**　体验站有 14 笔虚构记录，不能导入或导出账本。打开「云朵」，选「登记回款」，填入 1,000 元本金并保存。应收余额会从 16,100 元变为 15,100 元。再打开「松果」可查看三期还款计划。
+
+**自己记账**　安卓版和本地网页版都无需注册，首次打开是空账本。安装前可查看 [v1.2.0 发行说明与校验码](https://github.com/iamh90/lending-ledger/releases/tag/v1.2.0)。
 
 ## 从一笔出借开始
 
