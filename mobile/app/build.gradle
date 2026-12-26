@@ -1,0 +1,13 @@
+android {
+ namespace 'cn.journal.jiechu'
+ defaultConfig {applicationId (project.hasProperty('upcheck')?'cn.journal.jiechu.upcheck':'cn.journal.jiechu');versionCode 10;versionName '1.2.0'}
+ sourceSets.main.res.srcDir '../../res'
+ lint {checkReleaseBuilds false}
+}
+dependencies {implementation project(':cap')}
+
+tasks.register('syncWeb',Sync){
+ from '../../web/dist'
+ into 'src/main/assets/public'
+}
+preBuild.dependsOn syncWeb

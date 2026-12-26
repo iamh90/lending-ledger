@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict'
+import {calculate} from './src/entryMath.ts'
+
+const sample=Object.freeze({amount:'10,000',date:'2026-05-01',due:'2026-05-11',basis:'rate',rate:'3%',interest:'',total:'',deal:false})
+let checked=0
+function test(diff,expected){
+ const input=Object.freeze({...sample,...diff})
+ const result=calculate(input)
+ if(!expected.error)assert.equal(result.error,'',JSON.stringify(input))
+ for(const [k,v] of Object.entries(expected)){
+  if(v instanceof RegExp)assert.match(result[k],v)
+  else assert.equal(result[k],v,JSON.stringify(input)+' '+k)
+ }
+ checked++
+}
+const unknown={day:-1,interest:-1,total:-1,rate:'',originalInterest:-1}
+test({basis:'',due:''},{...unknown,amount:1000000,term:''})
+test({basis:'',amount:'',total:'10000',interest:'300'},{...unknown,amount:-1,term:'10 天'})
+test({basis:'rate',rate:'',interest:'100',total:'10100'},unknown)
+test({rate:'３％',amount:'１万',due:''},{day:1000,rate:'3',interest:-1,total:-1,term:''})
+test({rate:' 03.00 % ',interest:'5000',total:'99999'},{amount:1000000,day:1000,interest:10000,total:1010000,term:'10 天',rate:'3'})
+test({due:'2026-06-11'},{day:1000,interest:40000,total:1040000,term:'1 个月 10 天'})
+test({due:'2026-05-01'},{day:1000,interest:0,total:1000000,term:'0 天'})
+test({rate:'0'},{day:0,interest:0,total:1000000,rate:'0'})
+test({amount:'1k',rate:'.5',due:'2026-06-01'},{rate:'0.5',day:17,interest:500,total:100500})
+test({amount:'1',rate:'15',due:'2026-05-02'},{day:1,interest:1,total:101})
+test({amount:'1',rate:'15',due:'2026-06-01'},{day:1,interest:15,total:115})
+test({amount:'10',rate:'1.005',due:'2026-06-01'},{interest:10,total:1010})
+test({amount:'100',rate:'1.005',due:'2026-06-01'},{interest:101,total:10101})
+// 一日三分多舍入到三分。保留手填利率，避免自动结果反推后改变原约定。
+test({rate:'0.01',due:'2026-05-02'},{interest:3,day:3,rate:'0.01'})
+test({basis:'interest',interest:'0.03',due:'2026-05-02'},{interest:3,day:3,rate:'0.009'})
+test({amount:'10000',rate:'8',date:'2026-01-31',due:'2026-04-30'},{interest:240000,day:2667,total:1240000,term:'3 个月'})
+test({date:'2024-01-31',due:'2024-02-29'},{term:'1 个月',interest:30000})
+test({date:'2024-01-31',due:'2024-03-30'},{term:'1 个月 30 天',interest:60000})
+test({date:'2024-01-31',due:'2024-03-31'},{term:'2 个月',interest:60000})
+test({date:'2024-02-29',due:'2025-03-01'},{term:'12 个月 1 天',interest:361000})
+test({date:'2025-12-31',due:'2026-03-01'},{term:'2 个月 1 天',interest:61000})
+test({basis:'interest',interest:'100',rate:'30',total:'20000'},{total:1010000,rate:'3',day:1000,interest:10000})
+test({basis:'interest',interest:'400',due:'2026-06-11'},{total:1040000,rate:'3',day:1000,interest:40000})
+test({basis:'interest',interest:'100',due:''},{total:1010000,rate:'',day:-1,interest:10000})
+test({basis:'interest',interest:'100',due:'2026-05-01'},{total:1010000,rate:'',day:-1,interest:10000})
+test({basis:'interest',interest:'0'},{total:1000000,rate:'0',day:0,interest:0})
+test({basis:'interest',interest:'1',amount:'3'},{total:400,rate:'100',day:10,interest:100})
+test({basis:'interest',interest:'1',amount:'9'},{total:1000,rate:'33.333333',day:10})
+test({basis:'interest',interest:'2',amount:'9'},{total:1100,rate:'66.666667',day:20})
+test({basis:'total',amount:'3200',total:'3600',rate:''},{total:360000,interest:40000,rate:'',day:-1})
+test({basis:'total',amount:'3200',total:'',rate:''},unknown)
+test({basis:'total',deal:true,total:'10080'},{total:1008000,interest:8000,originalInterest:10000,rate:'3',day:1000})
+test({basis:'total',deal:true,total:'10080',due:''},{total:1008000,interest:8000,originalInterest:-1,rate:'3',day:1000})
+test({basis:'total',deal:true,total:'10080',amount:'9500'},{total:1008000,interest:58000,originalInterest:9500,rate:'3',day:950})
+test({basis:'total',amount:'3200',total:'3000'},{error:/少 200 元/,interest:-1})
+test({basis:'total',amount:'3200',total:'3199.99'},{error:/少 0.01 元/})
+test({basis:'interest',amount:'9999999999.99',interest:'0.01'},{error:/上限/,total:-1})
+test({amount:'9999999999.99',rate:'0'},{total:999999999999})
+test({amount:'9999999999.99'},{error:/上限/,total:-1})
+test({amount:'0'},{error:/本金/})
+test({amount:'1.001'},{error:/精度/})
+test({due:'2026-04-30'},{error:/早于/})
+test({due:'2026-02-29'},{error:/日期/})
+test({due:'2026-23-01'},{error:/日期/})
+for(const rate of ['-1','%','3%%','3万','0.3.4','1e2','Infinity','3元'])test({rate},{error:/月利率/})
+console.log('PASS',checked,'cases · manual entries, mixed terms, inverse rates, overrides, cent rounding and bounds')

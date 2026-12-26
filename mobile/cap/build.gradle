@@ -1,0 +1,14 @@
+android {
+ namespace 'com.getcapacitor.android'
+ sourceSets.main.setRoot('../../web/node_modules/@capacitor/android/capacitor/src/main')
+}
+dependencies {
+ api platform('org.jetbrains.kotlin:kotlin-bom:1.9.10')
+ api 'androidx.appcompat:appcompat:1.6.1'
+ api 'androidx.core:core:1.12.0'
+ api 'androidx.activity:activity:1.8.0'
+ api 'androidx.fragment:fragment:1.6.2'
+ api 'androidx.coordinatorlayout:coordinatorlayout:1.2.0'
+ api 'androidx.webkit:webkit:1.9.0'
+ api 'org.apache.cordova:framework:10.1.1'
+}
