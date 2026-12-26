@@ -29,6 +29,7 @@ function outside(e:MouseEvent){
  if(!t.closest('.source-group,.sub,.edit-source,.entry-extra,.commit,.actions'))sourceIndex.value=-1
 }
 const panel=ref(''),oldX=ref(0),sourceIndex=ref(-1)
+const demo=import.meta.env.MODE==='demo'
 const storageKey='ledger-display-personal'
 // 列名也是旧版偏好设置的键，只在显示时转换。
 const columnLabel=(key:string)=>key==='放款日'?'出借日':key==='类别'?'类型':key
@@ -36,6 +37,7 @@ const columns=['放款日','类别','本金','余额','回款','到期日','逾�
 const defaultHidden=['应还总额','结息方式','代理人']
 const rename:Record<string,string>={'借出日':'放款日','借出':'本金','已收':'回款','待收':'余额','应收':'应还总额','到期 / 状态':'到期日'}
 function preferences(){
+ if(demo)return {}
  try{return JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch{return {}}
 }
 const prefs=preferences()
@@ -62,6 +64,7 @@ const commonFunds=computed(()=>[...new Set(['自有资金','银行借款','其�
 const groups=['列表显示','借款类型','资金来源','显示偏好','数据管理','隐私安全','关于放贷管家']
 const section=ref(''),managingType=computed(()=>section.value===groups[1])
 function remember(){
+ if(demo)return
  try{localStorage.setItem(storageKey,JSON.stringify({...settings.value,extras:extras.value,order:orderKeys.value,hidden:hidden.value}))}
  catch{toast('设置仅本次生效，浏览器无法保存偏好')}
 }
@@ -463,7 +466,7 @@ async function summary(){
  await ask('当前列表汇总',[],lines.join('\n'))
 }
 async function menu(){
- const choice=await ask('放贷管家',['设置','当前列表汇总',...(!mobile?['追加本地账单']:[])])
+ const choice=await ask('放贷管家',['设置','当前列表汇总',...(!mobile&&!demo?['追加本地账单']:[])])
  if(choice==='设置'){rememberPosition();section.value='';page.value='设置'}
  if(choice==='当前列表汇总')summary()
  if(choice==='追加本地账单')importFile.value?.click()
@@ -800,7 +803,7 @@ async function moreLoan(l:Loan){
   if(await confirm('移入回收站？','该笔出借记录及相关回款将移出统计，可从回收站恢复。'))await change({...l,trash:true})
  }else if(choice&&await confirm('撤销结清？','按现有回款重新计算余额与逾期。'))await change({...l,closed:'',legacySettled:false},'撤销结清')
 }
-const channel=!mobile&&typeof BroadcastChannel!=='undefined'?new BroadcastChannel('jiechu-personal'):null
+const channel=!mobile&&!demo&&typeof BroadcastChannel!=='undefined'?new BroadcastChannel('jiechu-personal'):null
 let stale=false
 const loading=ref(false)
 async function refresh(){
@@ -1484,12 +1487,14 @@ if(mobile){
 <button class="item" @click="settings.roomy=!settings.roomy">列表密度<span>{{settings.roomy?'宽松':'紧凑'}} ⇄</span></button>
 </template>
 <template v-else-if="section===groups[4]">
+<template v-if="!demo">
 <button class="item" @click="backup">导出加密备份<span>›</span></button>
 <button class="item" @click="file?.click()">恢复备份<span>替换 ›</span></button>
 <button class="item" @click="localRestore">恢复本地副本<span>替换 ›</span></button>
 <button v-if="!mobile" class="item" @click="importFile?.click()">追加本地账单<span>›</span></button>
+</template>
 <button class="item" @click="reset();trash=true;filter();home()">回收站<span>{{rows.filter(l=>l.trash).length}} 笔 ›</span></button>
-<p>账本和操作前副本仅保存在本机。清除数据前请导出加密备份。</p>
+<p v-if="!demo">账本和操作前副本仅保存在本机。清除数据前请导出加密备份。</p>
 </template>
 <template v-else-if="section===groups[5]">
 <button class="item" role="switch" :aria-checked="settings.mask" @click="settings.mask=!settings.mask">隐藏金额<span>{{settings.mask?'已开启':'已关闭'}}</span></button>
@@ -1502,7 +1507,7 @@ if(mobile){
 <template v-else>
 <h3>放贷管家</h3><p>{{mobile?'安卓版':'网页版'}} · {{log.match(/v[\d.]+/)?.[0]}}</p>
 <button class="item" @click="ask('更新日志',[])">更新日志<span>›</span></button>
-<p>账本保存在本机。整月按月计息，余下天数按每月 30 天折算，金额四舍五入到分。</p>
+<p>{{demo?"体验数据刷新后重置。":"账本保存在本机。"}}整月按月计息，余下天数按每月 30 天折算，金额四舍五入到分。</p>
 </template>
 </main></template>
 <template v-else-if="page==='修改历史'&&current">
@@ -1709,8 +1714,8 @@ if(mobile){
 <button v-else class="dark commit" :disabled="busy" @click="saveLoan()">{{busy?'保存中…':saveError?'重新保存':'保存出借记录'}}</button>
 </template>
 <span ref="digitProbe" aria-hidden="true" class="digit-probe">0000000000</span>
-<input type="file" accept=".json" hidden ref="importFile" @change="appendFile">
-<input type="file" hidden ref="file" @change="restore">
+<input v-if="!demo" type="file" accept=".json" hidden ref="importFile" @change="appendFile">
+<input v-if="!demo" type="file" hidden ref="file" @change="restore">
 <div :class="{saved:recent&&current&&!dirty}" class="toast" role="status" v-if="hint">{{hint}}<button v-if="recent&&current&&!dirty&&!tool" @click="restoreChange(recent)">撤销</button></div>
 <dialog ref="dialog" :class="{decision,keyboardNav}" aria-labelledby="dialog-heading" @cancel.prevent="answer()" @click.self="answer()">
 <form @submit.prevent="mode&&answer(options[0])">
@@ -1728,6 +1733,7 @@ if(mobile){
 </form></dialog>
 </section>
 <button v-if="editingPrivate&&!covered" class="cover" @click="temporary=true">继续编辑并临时显示金额</button>
-<aside v-if="ready&&!mobile">个人账本 · 仅保存在当前浏览器</aside>
+<aside v-if="demo" class="demo-notice">虚构账本 · 刷新后重置，请勿填写真实信息</aside>
+<aside v-else-if="ready&&!mobile">个人账本 · 仅保存在当前浏览器</aside>
 </div>
 </template>

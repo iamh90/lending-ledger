@@ -571,3 +571,4 @@ dialog.decision p.comparison{-webkit-user-select:text;user-select:text;touch-act
  .entry-form .ls-money,.phone .entry-form .pick.ls-date{padding-inline:9px}
  .entry-form .ls-title{column-gap:5px}
 }
+.demo-notice{display:block;flex:none;text-align:center;margin:0;padding:4px 0;font-size:12px;line-height:16px;color:#606060}
