@@ -2,7 +2,7 @@
 
 <h1 align="center">放贷管家</h1>
 
-<p align="center">借出去多少，收回多少，还剩多少？在安卓或本地浏览器里，按笔查看本金、利息、回款计划和资金来源。</p>
+<p align="center">放贷管家是一本个人出借账本。即使一笔钱分多次收回，也能逐笔对照还款计划和实际到账记录，查清还差多少本金和利息。</p>
 
 <p align="center">
   <a href="https://github.com/iamh90/lending-ledger/releases/latest"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/iamh90/lending-ledger?color=2563a4"></a>
@@ -15,17 +15,38 @@
 
 <p align="center"><strong><a href="https://iamh90.github.io/lending-ledger/">在线体验</a></strong> · <a href="https://github.com/iamh90/lending-ledger/releases/download/v1.2.0/lending-ledger-v1.2.0.apk">下载安卓版</a> · <a href="#快速开始">快速开始</a> · <a href="https://github.com/iamh90/lending-ledger/issues">反馈问题</a></p>
 
-<p align="center">在线体验使用 14 笔虚构记录，刷新即重置。请勿输入真实信息。</p>
+<p align="center">体验站使用 14 笔虚构记录，刷新即重置，不能导入或导出。请勿输入真实信息。</p>
+
+## 每笔出借，分清三件事
+
+- **该收多少**　按还款计划查看每一期的日期和金额，核对下一笔应收款。
+- **实际收了多少**　每次到账都能分开记本金和利息，随时查看累计回款和应收余额。
+- **钱从哪儿来**　一笔出借可以有多个资金来源。对方还给你的钱和你还给资金提供方的钱分别记账。
+
+安卓版和本地网页版都无需注册，账本保存在各自的设备或浏览器中，两端不会自动同步。
+
+## 快速开始
+
+### 试记一笔 1,000 元的回款
+
+1. 打开[体验账本](https://iamh90.github.io/lending-ledger/)，选择「云朵」，点「登记回款」。
+2. 在「本次收回本金」填入 `1000` ，保留其他默认值，点「保存回款」。
+3. 回到这笔出借的详情，核对下面两个数字。
+
+| 云朵 | 登记前 | 登记后 |
+| --- | ---: | ---: |
+| 累计回款 | 2,585 元 | **3,585 元** |
+| 应收余额 | 16,100 元 | **15,100 元** |
+
+想看分期怎么记？回到列表打开「松果」。按这份三期计划，每期应收 120 元利息，最后一期还应收回 24,000 元本金。
 
 ![出借明细、登记回款和按月还款计划。云朵归还 1,000 元本金后，应收余额从 16,100 元降至 15,100 元。](docs/demo.webp)
 
 <p align="center">静态截图 · <a href="docs/screenshots/ledger.png">出借明细</a> · <a href="docs/screenshots/loan.png">资金来源与回款</a> · <a href="docs/screenshots/schedule.png">还款计划</a></p>
 
-## 快速开始
+### 开始记自己的账
 
-**试记一笔回款**　打开[体验账本](https://iamh90.github.io/lending-ledger/)，选「云朵」→「登记回款」，在「本次收回本金」填入 `1000` ，点「保存回款」。应收余额从 16,100 元降到 15,100 元。返回列表，打开「松果」可以查看三期还款计划。体验站不支持导入或导出。
-
-**保存自己的账本**　使用安卓版或[在电脑上运行](#在电脑上运行)本地网页版。两者都从空账本开始，无需注册，数据各自保存。换设备前请先[导出加密备份](#备份与隐私)。安装前可查看 [v1.2.0 发行说明与校验码](https://github.com/iamh90/lending-ledger/releases/tag/v1.2.0)。
+安装安卓版，或[在电脑上运行本地网页版](#在电脑上运行)。首次使用时从空账本开始。换设备前先[导出加密备份](#备份与隐私)。安装前可核对 [v1.2.0 发行说明与校验码](https://github.com/iamh90/lending-ledger/releases/tag/v1.2.0)。
 
 ## 从一笔出借开始
 
@@ -40,7 +61,7 @@
 
 ## 在电脑上运行
 
-使用 Node.js 24 或 26 和 npm。在仓库根目录运行
+准备 Node.js 24 或 26 和 npm。下载完整源码，保留同级的 `web` 和 `docs` 目录，构建时会读取更新记录。在仓库根目录运行以下命令。
 
 ```sh
 cd web
@@ -58,6 +79,8 @@ npm run preview -- --host 127.0.0.1 --port 5190 --strictPort
 npm run build:demo
 npm run preview:demo -- --host 127.0.0.1 --port 5192 --strictPort
 ```
+
+打开[本机体验账本](http://127.0.0.1:5192/)即可查看虚构记录。
 
 [自动测试与部署](https://github.com/iamh90/lending-ledger/actions/workflows/pages.yml) 会检查两个版本。主分支测试通过后，仅将 web/demo-dist 发布到 GitHub Pages。
 
