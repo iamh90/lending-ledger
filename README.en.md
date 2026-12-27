@@ -2,7 +2,7 @@
 
 <h1 align="center">Lending Ledger</h1>
 
-<p align="center">Track the loans you make. See the original amount, payments received and balance at a glance.</p>
+<p align="center">Track money you lend on Android or in a local browser. See what has been repaid, what is still due and where the funds came from.</p>
 
 <p align="center">
   <a href="https://github.com/iamh90/lending-ledger/releases/latest"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/iamh90/lending-ledger?color=2563a4"></a>
@@ -11,11 +11,11 @@
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-555c82"></a>
 </p>
 
-<p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
+<p align="center"><a href="README.md">简体中文</a> · <strong>English</strong> · <a href="README.ko.md">한국어</a></p>
 
 <p align="center"><strong><a href="https://iamh90.github.io/lending-ledger/">Live&nbsp;demo</a></strong> · <a href="https://github.com/iamh90/lending-ledger/releases/download/v1.2.0/lending-ledger-v1.2.0.apk">Android&nbsp;APK</a> · <a href="#quick-start">Quick&nbsp;start</a> · <a href="https://github.com/iamh90/lending-ledger/issues">Issues</a></p>
 
-<p align="center">Fictional data only. Refresh to reset. Please do not enter personal information.</p>
+<p align="center">The demo uses 14 fictional loans and resets on refresh. Please do not enter personal data.</p>
 
 ![Loan list, payment entry and monthly schedule. A payment of ¥1,000 reduces the balance for 云朵 from ¥16,100 to ¥15,100.](docs/demo.webp)
 
@@ -23,9 +23,9 @@
 
 ## Quick start
 
-**Try a payment.** The demo contains 14 fictional loans. Open **云朵**, select **登记回款** (Record payment), enter 1,000 as principal and save. The balance drops from ¥16,100 to ¥15,100. Open **松果** to see a three-payment schedule. Backup imports and exports are disabled in the demo.
+**Try a payment.** In the [live demo](https://iamh90.github.io/lending-ledger/), open **云朵** and choose **登记回款** (Record payment). Enter `1000` in **本次收回本金** (Principal received) and select **保存回款** (Save). The balance drops from ¥16,100 to ¥15,100. Return to the list and open **松果** for a three-payment schedule. The demo disables imports and exports.
 
-**Keep your own records.** Android and the local web app start with an empty ledger. No account is required. The interface is in Simplified Chinese. See the [v1.2.0 release notes and checksum](https://github.com/iamh90/lending-ledger/releases/tag/v1.2.0) before installing.
+**Keep your own records.** Install the Android app or [run the web app locally](#run-locally). Each starts with an empty ledger, uses separate storage and needs no account. [Back up your data](#backups-and-privacy) before switching devices. The v1.2.0 interface is in Simplified Chinese. See the [release notes and checksum](https://github.com/iamh90/lending-ledger/releases/tag/v1.2.0).
 
 ## Record a loan
 

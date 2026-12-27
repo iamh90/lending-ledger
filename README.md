@@ -2,7 +2,7 @@
 
 <h1 align="center">放贷管家</h1>
 
-<p align="center">个人出借账本。每笔出借的本金、回款、余额和资金来源，一页看清。</p>
+<p align="center">借出去多少，收回多少，还剩多少？在安卓或本地浏览器里，按笔查看本金、利息、回款计划和资金来源。</p>
 
 <p align="center">
   <a href="https://github.com/iamh90/lending-ledger/releases/latest"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/iamh90/lending-ledger?color=2563a4"></a>
@@ -11,11 +11,11 @@
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-555c82"></a>
 </p>
 
-<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="README.ko.md">한국어</a></p>
 
 <p align="center"><strong><a href="https://iamh90.github.io/lending-ledger/">在线体验</a></strong> · <a href="https://github.com/iamh90/lending-ledger/releases/download/v1.2.0/lending-ledger-v1.2.0.apk">下载安卓版</a> · <a href="#快速开始">快速开始</a> · <a href="https://github.com/iamh90/lending-ledger/issues">反馈问题</a></p>
 
-<p align="center">体验账本刷新后重置，请勿填真实信息。</p>
+<p align="center">在线体验使用 14 笔虚构记录，刷新即重置。请勿输入真实信息。</p>
 
 ![出借明细、登记回款和按月还款计划。云朵归还 1,000 元本金后，应收余额从 16,100 元降至 15,100 元。](docs/demo.webp)
 
@@ -23,9 +23,9 @@
 
 ## 快速开始
 
-**在线试用**　体验站有 14 笔虚构记录，不能导入或导出账本。打开「云朵」，选「登记回款」，填入 1,000 元本金并保存。应收余额会从 16,100 元变为 15,100 元。再打开「松果」可查看三期还款计划。
+**试记一笔回款**　打开[体验账本](https://iamh90.github.io/lending-ledger/)，选「云朵」→「登记回款」，在「本次收回本金」填入 `1000` ，点「保存回款」。应收余额从 16,100 元降到 15,100 元。返回列表，打开「松果」可以查看三期还款计划。体验站不支持导入或导出。
 
-**自己记账**　安卓版和本地网页版都无需注册，首次打开是空账本。安装前可查看 [v1.2.0 发行说明与校验码](https://github.com/iamh90/lending-ledger/releases/tag/v1.2.0)。
+**保存自己的账本**　使用安卓版或[在电脑上运行](#在电脑上运行)本地网页版。两者都从空账本开始，无需注册，数据各自保存。换设备前请先[导出加密备份](#备份与隐私)。安装前可查看 [v1.2.0 发行说明与校验码](https://github.com/iamh90/lending-ledger/releases/tag/v1.2.0)。
 
 ## 从一笔出借开始
 
